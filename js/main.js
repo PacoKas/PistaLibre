@@ -209,7 +209,7 @@ const PB=new Map(),convierte=code=>new Promise(ok=>{const id=++bpide,m={id,code,
 const bmsg=(s,b)=>{const u=$('#bmsg');u.hidden=!s;u.replaceChildren(...(s?[el('p',{textContent:s})]:[]),...(b?[b]:[]))};
 let bva=0;
 async function bloques(){if(ed!=cm||modo!='b')return;const c=cm.getValue(),yo=++bva;if(bcode===c&&blang==lang){BL.mide();bmsg('');return}
-  if(bcode!==c)bmsg(t.bprep);
+  if(bcode!==c)bmsg(t.bprep,ready&&BL.abierto()?null:el('button',{textContent:t.bgo,onclick:()=>file('codigo')}));
   if(blang!=lang||!BL.abierto()){try{await BL.abre($('#blw'),lang,{cambia:deBloques,elige:p=>{bsel=p;help()},ayuda:p=>{const q=delBloque(p);return q?q.p:''},equipo:()=>quien(cm.getValue())?.v||''});blang=lang}catch(e){console.error(e);if(yo==bva)bmsg(t.bfail,el('button',{textContent:t.bgo,onclick:()=>file('codigo')}));return}
     if(yo!=bva)return;if(bcode===c){bmsg('');return}}
   const m=mine();let j=m?.b&&m.bc===c?m.b:null,g=!!j;if(!j){const r=await convierte(c);if(yo!=bva)return;if(!r.j){bcode=null;bmsg(t.bsyn(r.ln),el('button',{textContent:t.bgo,onclick:()=>{file('codigo');if(r.ln){cm.setCursor(r.ln-1,0);cm.scrollIntoView(null,80);cm.focus()}}}));return}j=r.j}
