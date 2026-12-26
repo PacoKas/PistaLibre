@@ -8,18 +8,28 @@ Nothing to install and no account: open the link and press **Watch a 255-point r
 
 ![The simulator with the Elementary mat, the missions and the program](docs/1-elementary.png)
 
+## What is WRO?
+
+[World Robot Olympiad](https://wro-association.org/) (WRO) is a robotics competition for students in more than 95 countries. In **RoboMission**, teams of two or three design, build and program a robot that solves missions on a mat by itself. There are three age groups: Elementary (8 to 12), Junior (11 to 15) and Senior (14 to 19).
+
 ## Why it matters
 
-I coach children who compete in WRO RoboMission. Sometimes the mat does not arrive on time. Sometimes we run out of time to keep working. And while one student uses the robot, the others wait.
+I coach children who compete in WRO RoboMission, and I also teach STEAM courses for children, sometimes in schools without resources. PistaLibre comes from problems I see in those classes.
 
-With PistaLibre, my students can keep preparing from home, without a mat and without a robot.
+**When we prepare for a competition,** the mat sometimes does not arrive on time, or we run out of time to keep working. While one student uses the robot, the others wait. With PistaLibre, each student can work on their own program from home, without a mat and without a robot.
 
-- **Competition teams** can start practicing before the mat arrives, and every student can test ideas at the same time.
-- **Schools without resources** can teach robotics with the computers they already have. PistaLibre is free, and a kit is not needed to begin.
-- **STEAM courses** can give each student a robot to program, from first blocks to Python.
-- **Beginners** can fail as many times as they need. Nothing breaks, and each miss comes with a reason and something to try.
-- **Coaches** can see what went wrong in a run and spend their time teaching instead of guessing.
-- **More students can join:** it works in English and Spanish, and offline after the first visit.
+**In my STEAM courses,** we sometimes used VEXcode because it was the closest thing we had to a WRO simulator. Now my students can practice with a SPIKE Prime robot, Pybricks commands and WRO missions, so what they learn is what they will use in the competition.
+
+**In schools without resources,** a robotics class usually depends on having kits. With PistaLibre, a school can start with the computers it already has. It is free, needs no account and works offline after the first visit.
+
+What this changes:
+
+- **More practice for each student.** Everyone has a robot and a mat, not only the student whose turn it is.
+- **More students can begin.** Not having a kit is no longer a reason to stay out of robotics.
+- **Mistakes become lessons.** Nothing breaks, and each miss comes with a reason and something to try.
+- **A path that grows with them,** from first blocks to Python, and from Elementary to Senior.
+- **More time to teach.** A coach can see what went wrong in a run instead of guessing.
+- **Two languages.** Everything is in English and Spanish.
 
 ## Realism comes first
 
@@ -33,7 +43,21 @@ A simulator where everything goes perfectly teaches very little. In PistaLibre, 
 - **Full-size mats,** in millimeters, with the same lines, zones and measurements as the official ones.
 - **The same Pybricks commands** students use on a SPIKE Prime hub.
 
-The calibration page lets you enter the measurements of your own robot, so the simulator behaves more like it.
+### How do we know it is realistic?
+
+The behavior is not a fixed rule such as "slip 5% above a certain speed". It is calculated every 5 ms from the forces on the robot, using these sources:
+
+| What | Where it comes from |
+|---|---|
+| **Motors and control** | The [open-source code of Pybricks](https://github.com/pybricks/pybricks-micropython/tree/master/lib/pbio), the software that runs on the real hub: its motor models, acceleration ramps, PID rules and gains. |
+| **Differences between motors** | LEGO lists up to ±15% in the speed of the [large motor](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltb9abb42596a7f1b3/5f8801b5f4c5ce0e93db1587/le_spike-prime_tech-fact-sheet_45602_1hy19.pdf?locale=en-us). By default, the left motor is 4% faster and the right one 3% slower than the model. |
+| **Play in the gears** | LEGO lists up to ±3° for sensor error and gear play together. The simulator starts with 2.5° of play. |
+| **Color sensor height** | LEGO gives 16 mm as the best [reading distance](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt62a78c227edef070/5f8801b9a302dc0d859a732b/techspecs_techniccolorsensor.pdf?locale=en-us). The simulator starts there, and the reading gets worse when the sensor is too high or too low. |
+| **Wheel slip** | Friction physics: a wheel can only push as hard as its grip multiplied by the weight on it. If the motor asks for more, it slips. |
+| **Collisions and falls** | Rapier 3D, a physics engine, calculates them with gravity and the shape of each piece. |
+| **Pieces and mats** | The pieces follow WRO's public building instructions, brick by brick. The mats use the official measurements. |
+
+Some values depend on each robot and mat, such as weight, grip, friction, battery and sensor noise. They start with typical estimates, and most of them can be replaced with your own robot's measurements on the calibration page.
 
 ## Everything it includes
 
@@ -108,7 +132,6 @@ This is only for people who want to change the code. With Python 3 installed, ru
 
 ## Good to know
 
-- Weight, grip and friction start with typical values. For the closest result, enter your robot's measurements on the calibration page.
 - It works on phones, but writing programs is easier on a computer.
 
 ## Tools and credits
