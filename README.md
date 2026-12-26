@@ -10,7 +10,7 @@ Nothing to install and no account: open the link and press **Watch a 255-point r
 
 ## Why it matters
 
-I coach children who compete in [World Robot Olympiad](https://wro-association.org/) (WRO), a robotics competition for students in more than 95 countries. In its RoboMission category, teams build and program a robot that solves missions on a mat by itself.
+I coach children who compete in [World Robot Olympiad](https://wro-association.org/) (WRO), a robotics competition for students in more than 95 countries. In its RoboMission category, teams build and program a robot that solves missions on a mat by itself. Students take part from age 8 to 19.
 
 I also teach STEAM courses for children, sometimes in schools without resources. PistaLibre comes from problems I see in both places.
 
@@ -22,10 +22,17 @@ I also teach STEAM courses for children, sometimes in schools without resources.
 
 What this changes:
 
+- **One tool from age 8 to 19.** An 8-year-old can move a robot with blocks, and a 19-year-old can write Python for a Senior challenge. Students do not have to change tools as they grow:
+
+  | Age group | Ages | What they can do in PistaLibre |
+  |---|---|---|
+  | **Elementary** | 8 to 12 | Take their first steps with blocks and complete their first missions |
+  | **Junior** | 11 to 15 | Move from blocks to Python and combine several missions |
+  | **Senior** | 14 to 19 | Plan a full strategy for the hardest mat |
+
 - **More practice for each student.** Everyone has a robot and a mat, not only the student whose turn it is.
 - **More students can begin.** Not having a kit is no longer a reason to stay out of robotics.
 - **Mistakes become lessons.** Nothing breaks, and each miss comes with a reason and something to try.
-- **A path that grows with them,** from first blocks to Python, and from Elementary to Senior.
 - **More time to teach.** A coach can see what went wrong in a run instead of guessing.
 - **Two languages.** Everything is in English and Spanish.
 
