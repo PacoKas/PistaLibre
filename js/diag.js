@@ -84,7 +84,7 @@ export function chart(cv,leg,seek){
     let lo=0,hi=0;for(const s of S)for(const p of s){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])}if(K.lo){lo=K.lo;hi=K.hi}else{if(hi-lo<K.min){if(lo<0)lo=-K.min/2;hi=Math.max(hi,lo+K.min)}}
     const d=nice((hi-lo)/3);if(!K.lo){lo=Math.floor(lo/d+1e-9)*d;hi=Math.ceil(hi/d-1e-9)*d}
     const l=48,r=10,t=8,b=20,w=W-l-r,h=H-t-b,px=v=>l+(v-t0)/(t1-t0)*w,py=v=>t+(hi-v)/(hi-lo)*h;box={l,w,t0,t1};
-    c.font='13px "Lexend Variable",sans-serif';c.fillStyle=ink;c.lineWidth=1;c.textBaseline='middle';c.textAlign='right';
+    c.font='13px "Hanken Grotesk Variable",sans-serif';c.fillStyle=ink;c.lineWidth=1;c.textBaseline='middle';c.textAlign='right';
     for(let v=Math.ceil(lo/d)*d;v<=hi+1e-9;v+=d){c.strokeStyle=grid;c.beginPath();c.moveTo(l,py(v));c.lineTo(W-r,py(v));c.stroke();c.fillText(+v.toFixed(2),l-7,py(v))}
     c.textAlign='center';c.textBaseline='alphabetic';const e=nice((t1-t0)/6);for(let v=Math.ceil(t0/e)*e;v<=t1+1e-9;v+=e)c.fillText(+v.toFixed(1)+' s',Math.min(W-14,px(v)),H-5);
     c.save();c.beginPath();c.rect(l,0,w+1,H-b+2);c.clip();c.lineWidth=2;c.lineJoin='round';S.forEach((s,i)=>{c.strokeStyle=col[i];c.beginPath();s.forEach((p,n)=>n?c.lineTo(px(p[0]),py(p[1])):c.moveTo(px(p[0]),py(p[1])));c.stroke()});c.restore();

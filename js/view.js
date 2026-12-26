@@ -12,7 +12,7 @@ export function createView(canvas,cuerpo){
   const R=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=THREE.PCFSoftShadowMap;
   R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=.92;
   const touch=matchMedia('(pointer:coarse)').matches,S=new THREE.Scene();
-  S.background=new THREE.Color('#c3dcee');
+  S.background=new THREE.Color('#f4f4f2');
   const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.5;
   const cam=new THREE.PerspectiveCamera(38,1,20,12000),ctl=new OrbitControls(cam,canvas);ctl.maxPolarAngle=1.5;ctl.minDistance=180;ctl.maxDistance=5500;
   S.add(new THREE.HemisphereLight('#fff','#a59c90',.35));const sun=new THREE.DirectionalLight('#fff4e6',2);sun.position.set(600,2300,300);sun.target.position.set(W/2,0,-H/2);sun.castShadow=true;sun.shadow.mapSize.setScalar(touch?1536:3072);sun.shadow.radius=3;
@@ -29,7 +29,7 @@ export function createView(canvas,cuerpo){
   // mesa: bardas de madera pintada con canto redondeado
   const plank=(w,h,d,x,y,z,c='#efece2',q=3)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,q),mat(c,{roughness:.5}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;S.add(m)};
   for(const z of [10,-H-10])for(const x of [W/4-10,W*3/4+10])plank(W/2+19,72,20,x,16,z);for(const x of [-10,W+10])plank(20,72,H-.5,x,16,-H/2);
-  plank(W+40,18,H+40,W/2,-14,-H/2,'#e4e0d5');plank(W+230,36,H+230,W/2,-42,-H/2,'#a98d6d',6);
+  plank(W+40,18,H+40,W/2,-14,-H/2,'#e4e0d5');plank(W+230,36,H+230,W/2,-42,-H/2,'#d3d0c9',6);
   for(const[x,y,a,b,h]of D.fijos||[])S.add(box(a,h,b,'#17181a',x,0,-y));
   // robot: frente (pinza A) hacia +x
   let bot,wheels,mueve,cual='',last='';const robot=c=>{if(bot&&c==cual)return;if(bot)S.remove(bot);cual=c;({bot,wheels,mueve}=robotModel(c));S.add(bot);otra()};const otra=()=>{last='';if(!bot.userData.listo)setTimeout(otra,300)};

@@ -41,7 +41,7 @@ if(K){T.es.revp='Mueve cada parte por todo su recorrido y revisa si se mete fren
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
 let lang=get('lang')||'en',t=T[lang];
 const canvas=$('#view'),R=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=.95;
-const S=new THREE.Scene();S.background=new THREE.Color('#c3dcee');S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.6;
+const S=new THREE.Scene();S.background=new THREE.Color('#f4f4f2');S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.6;
 const sun=new THREE.DirectionalLight('#fff4e6',1.7);sun.position.set(220,420,260);sun.castShadow=true;sun.shadow.mapSize.setScalar(2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.4;Object.assign(sun.shadow.camera,{left:-220,right:220,top:220,bottom:-220,near:50,far:1100});
 const low=new THREE.DirectionalLight('#e8f0ff',1.5);low.position.set(-150,-400,120);S.add(sun,low); // luz de abajo para ver los sensores
 const cam=new THREE.PerspectiveCamera(32,1,5,4000),ctl=new OrbitControls(cam,canvas);ctl.enablePan=false;ctl.minDistance=140;ctl.maxDistance=1100;ctl.enableDamping=true;

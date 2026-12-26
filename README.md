@@ -141,7 +141,7 @@ This is only for people who want to change the code. With Python 3 installed, ru
 
 ## Tools and credits
 
-- **Libraries:** Pyodide, Rapier 3D, three.js, Blockly, CodeMirror and the Lexend typeface.
+- **Libraries:** Pyodide, Rapier 3D, three.js, Blockly, CodeMirror and the Hanken Grotesk and JetBrains Mono typefaces.
 - **AI tools:** I used Claude Code (Anthropic) to help write the code, texts and drawings. I decided what to build, tested it and guided the changes.
 - **Robot parts:** shapes from the LDraw library (ldraw.org), CC BY 4.0, converted to the files in `modelo/`. The robots are original designs.
 - **Mats:** same lines, zones and measurements as the official 2026 mats. The official artwork and logos belong to WRO, so this public version cannot show them without permission, which I have already requested. That is the only reason the logos and decorative artwork were replaced with original drawings.
