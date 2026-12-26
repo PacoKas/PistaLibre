@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><title>PistaLibre mats</title><link rel=stylesheet href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lexend@5.3.1/index.css"><body style="margin:0"><canvas id=c></canvas><script type=module>
+// Open ?m=elementary, junior or senior. &s=2 draws it at 2 px per mm.
+import{mats,W,H}from'./mats.js';const q=new URLSearchParams(location.search),s=+q.get('s')||1,v=document.querySelector('#c');v.width=W*s;v.height=H*s;v.style.display='block';
+await Promise.all(['500','600','700','800'].map(w=>document.fonts.load(w+' 30px "Lexend Variable"','START')));const c=v.getContext('2d');c.scale(s,s);mats[q.get('m')||'elementary'](c);window.listo=1;
+</script>

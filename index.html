@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PistaLibre</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lexend@5.3.1/index.css">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="icono.svg">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js" crossorigin></script>
+</head><body class="sim">
+<header><h1>PistaLibre</h1><select id="pista"></select><div id="modos" role="group"><button data-m="p" data-t="mpra" aria-pressed="true"></button><button data-m="c" data-t="mcom" aria-pressed="false"></button></div><nav><a href="index.html" aria-current="page" data-t="nsim"></a><a href="robot.html" data-t="nrob"></a><a href="calibrar.html" data-t="ncal"></a><a href="index.html#guia" id="nguia" data-t="ngui"></a></nav><small id="copia" role="status" data-t="copia" hidden></small><select id="robot"></select><button id="lang" class="link"></button></header>
+<div id="pasos" hidden></div>
+<main>
+<aside id="misiones"></aside>
+<section id="comp" hidden></section>
+<section id="left">
+  <div class="tabs" role="tablist" id="ltabs"><button role="tab" data-left="prog" data-t="prog"></button><button role="tab" data-left="retos" data-t="retos"></button></div>
+  <div id="prog">
+    <div class="bar"><select id="ex"></select><input type="text" id="name" maxlength="60" hidden><button id="new" data-t="newp"></button><details id="moreb"><summary data-t="more"></summary><div><button id="misb" aria-expanded="false"></button><button id="ren" data-t="ren"></button><button id="del" data-t="del"></button><button id="open" data-t="open"></button><button id="save" data-t="dl"></button><button id="share" data-t="share"></button></div></details><input type="file" id="file" accept=".py,.txt" hidden></div>
+    <div id="mis" hidden></div>
+    <div class="tabs" role="tablist" id="files"><button role="tab" data-file="bloques" data-t="fblo"></button><button role="tab" data-file="codigo" data-t="fmain"></button><button role="tab" data-file="equipo">team.py</button><button id="grande" class="link" aria-pressed="false" hidden></button></div>
+    <div id="note" role="status"></div>
+    <div id="blo" hidden><div id="blw"></div><div id="bmsg" role="status" hidden></div></div><div id="code"></div><div id="code2" hidden></div>
+    <div id="num" hidden><span data-t="step"></span><button data-d="-10">−10</button><button data-d="-1">−1</button><b></b><button data-d="1">+1</button><button data-d="10">+10</button></div><div id="cmd"><p></p><button class="link" data-t="opengui"></button></div><ul id="lint" hidden></ul>
+    <div id="con"><h2 data-t="console"></h2><pre id="log" aria-live="polite"></pre></div>
+  </div>
+  <div id="retos" hidden><div id="rlist"></div></div>
+</section>
+<section id="right">
+  <div class="bar" id="hudbar">
+    <div id="hud"><span><b id="clock">0:00.0</b> <span data-t="oftime"></span></span><span><b id="pts">0</b> <span data-t="ofmax"></span></span><span id="hub" hidden></span></div>
+    <div id="views"><button data-v="3d" class="on" data-t="v3"></button><button data-v="top" data-t="top"></button><button data-v="follow" data-t="follow"></button></div></div>
+  <div id="stage"><canvas id="view"></canvas><div id="names"></div></div>
+  <div id="trans">
+  <div class="bar play"><button id="run" class="main" disabled></button><button id="pause" disabled></button><button id="reset" data-t="reset" disabled></button>
+    <input type="range" id="seek" min="0" max="120" step="0.02" value="0">
+    <select id="speed"><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><button id="mesa" data-t="mesa" aria-expanded="false" aria-controls="mesap"></button></div>
+  <div id="mesap" hidden>
+  <div class="bar opts"><label><span data-t="place"></span> <select id="place"></select></label><button id="measure" data-t="measure" aria-pressed="false"></button><button id="namesb" data-t="names" aria-pressed="false"></button><button id="notas" data-t="bnotas" aria-expanded="false"></button><label id="menubox" hidden><span data-t="menu"></span> <select id="menu"></select></label>
+    <details id="optb"><summary data-t="opts"></summary><div><label><span data-t="nivel"></span> <select id="nivel"><option value="0"></option><option value="1"></option><option value="2"></option></select></label>
+    <label><span data-t="try"></span> <input id="intento" type="number" min="1" max="999999" value="1"></label><label><input id="same" type="checkbox"> <span data-t="same"></span></label>
+    <label><input id="traces" type="checkbox" checked> <span data-t="traces"></span></label></div></details></div>
+  <div class="bar" id="poser" hidden><button id="rl">↺</button><button id="rr">↻</button><label>x <input id="px" type="number"></label><label>y <input id="py" type="number"></label><label><span data-t="angle"></span> <input id="pa" type="number">°</label></div>
+  <div class="bar" id="orden" hidden><span id="slots"></span><button id="shuffle" data-t="shuffle"></button></div>
+  </div>
+  <div class="bar" id="under"><div id="msg" role="status"></div><div id="key"><span><i class="k1"></i><span data-t="kreal"></span></span><span><i class="k2"></i><span data-t="kbel"></span></span></div><button id="ver"></button></div>
+  <div class="tabs" role="tablist" id="tabs"><button role="tab" data-tab="what" data-t="twhat"></button><button role="tab" data-tab="five" data-t="tfive"></button><button role="tab" data-tab="rep" data-t="trep"></button><button role="tab" data-tab="plots" data-t="tplots"></button><button role="tab" data-tab="guide" data-t="ngui"></button></div>
+  </div>
+  <div id="drawer"><div id="dcab"><h2></h2><button id="cerrar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div id="panel">
+    <div data-pane="what"><div id="what"></div></div>
+    <div data-pane="five"><div class="lead"><p data-t="fivetip"></p><label id="mixl"><input type="checkbox" id="mix"> <span data-t="mix"></span></label><button id="gofive"></button></div><div id="fiveout"></div></div>
+    <div data-pane="rep"><div id="rep"></div></div>
+    <div data-pane="plots"><div class="lead"><select id="kind"></select><div id="leg"></div></div><p id="gx"></p><canvas id="chart"></canvas></div>
+    <div data-pane="guide" id="guide"><div class="find"><input type="search" id="q"><select id="toc"></select></div><div id="topics"></div></div>
+    <footer><span data-t="credit"></span> <span id="off"></span></footer>
+  </div></div>
+</section>
+</main>
+<script type="module" src="main.js"></script></body></html>

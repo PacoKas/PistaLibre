@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lexend@5.3.1/index.css"><link rel="stylesheet" href="style.css"><link rel="icon" href="icono.svg">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body class="bot">
+<header><h1>PistaLibre</h1><nav><a href="index.html" data-t="nsim"></a><a href="robot.html" aria-current="page" data-t="nrob"></a><a href="calibrar.html" data-t="ncal"></a><a href="index.html#guia" id="nguia" data-t="ngui"></a></nav><select id="robot"></select><button id="lang" class="link"></button></header>
+<main>
+<section id="left"><div id="stage"><canvas id="view"></canvas><div id="tags"></div>
+  <div id="views"><button data-v="top" data-t="top"></button><button data-v="under" data-t="under"></button><button data-v="front" data-t="fr"></button><button data-v="side" data-t="side"></button></div>
+  <div id="hint" data-t="hint"></div>
+  <button id="stop" class="main" data-t="stop"></button></div></section>
+<section id="right"><details id="mybot"><summary data-t="edit"></summary><div class="row"><label><span data-t="name"></span> <input type="text" id="rname" maxlength="40"></label></div><div class="row"><button id="radd" data-t="radd"></button><button id="rdel" data-t="rdel"></button><button id="rundo" class="link" data-t="undo" hidden></button></div><h2 data-t="ports"></h2><div id="ports"></div><p data-t="portsp"></p><p><span id="rstate" role="status"></span> <a href="calibrar.html" data-t="meas"></a></p></details><details id="revd"><summary data-t="rev"></summary><p data-t="revp"></p><ul id="rev"></ul></details><div class="bar" id="both"><span data-t="both"></span><button id="fwd" data-t="fwd"></button><button id="back" data-t="back"></button><button id="tl" data-t="tl"></button><button id="tr" data-t="tr2"></button></div><div id="cards"></div><footer data-t="credit"></footer></section>
+</main>
+<script type="module" src="robot-page.js"></script></body></html>

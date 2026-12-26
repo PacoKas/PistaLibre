@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf8><div id=h style="width:900px;height:600px"></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><script type=module>
+// Pruebas de los bloques: cada bloque, y los códigos de la página de ida y vuelta
+import * as BL from './bloques.js';import{formas,TABLA,LIB}from'./tabla.js';import{CABEZA,guia,referencia}from'./guia.js';import{RETOS,codigo}from'./retos.js';import{idioma}from'./idioma.js';import{leer}from'./perfil.js';
+const w=new Worker('./worker.js',{type:'module'}),F=JSON.stringify({f:formas(),lib:LIB});let n=0;const P=new Map();let cur;
+w.onmessage=({data:{type,data}})=>{if(type=='ready')window.ready=1;if(type=='fatal')window.ready=data;if(type=='bloques'){P.get(data.id)(data.r);P.delete(data.id)}if(!cur)return;if(type=='log'||type=='warn')cur.log.push(data.s);if(type=='frames')for(let i=0;i<data.length;i+=147)cur.last=data[i+1].toFixed(2)+','+data[i+2].toFixed(2);if(type=='end'){const c=cur;cur=null;c.res({err:data.err,t:data.t,p:data.score.total,log:c.log,last:c.last})}};
+const team=window.team=await(await fetch('./ejemplos/en/team.py')).text(),equipo=await(await fetch('./ejemplos/equipo.py')).text();
+const pide=o=>new Promise(r=>{const id=++n;P.set(id,r);w.postMessage({id,formas:F,...o})});
+window.go=(code,o={})=>new Promise(res=>{cur={log:[],res};w.postMessage({code,seed:1,nivel:1,intento:1,team,equipo,perfil:leer(),...o})});
+let eq='';window.abre=l=>BL.abre(document.querySelector('#h'),l,{cambia(){},ayuda:()=>'',equipo:()=>eq});
+window.ida=async c=>{eq=/^from team/m.test(c)?team:/^from equipo/m.test(c)?equipo:'';const r=await pide({code:c,equipo:eq});if(!r.j)return{mal:r};BL.pon(r.j,true);return{code:BL.codigo().code,j:r.j,n:BL.abierto().getAllBlocks(false).filter(b=>!b.isShadow()).length,py:BL.abierto().getAllBlocks(false).filter(b=>/^py/.test(b.type)).map(b=>b.type+':'+(b.getFieldValue('X')??b.getFieldValue('X0')))}};
+window.vuelta=async c=>{const a=await ida(c);if(a.mal)return a;a.d=(await pide({code:c,igual:a.code})).d;const b=await ida(a.code);a.fijo=b.code==a.code;return a};
+window.codigos=l=>{const H=idioma(CABEZA,l),L=[];for(const s of[...guia(l,leer()),...referencia(l,leer())])for(const e of s.e)if(e.c)L.push([s.id+'/'+(e.h||e.f),/^from (team|equipo) import \*/m.test(e.c)?e.c:H+e.c]);for(const r of RETOS)L.push(['reto '+r.id,codigo(r,l)]);return L};
+// cada bloque en un programa: código, vuelta y corrida
+const mete=(b,k)=>k=='s'?b:k=='b'?{type:'si',inputs:{C:{block:b},S:{block:{type:'beep',inputs:{A:{shadow:{type:'num',fields:{N:500}}},B:{shadow:{type:'num',fields:{N:50}}}}}}}}:{type:'di',inputs:{A:{block:b}}};
+window.bloque=async(q,m,al)=>{const l=window.L_||'en',base=await ida(cab(l)+(l=='en'?'timer':'reloj')+' = StopWatch()\n');const j=structuredClone(base.j),B=structuredClone({type:m.type,fields:m.fields,inputs:m.inputs,extraState:m.extraState});
+  if(q.dev)B.fields.N='z_'+q.id;let b=mete(B,q.k);const V={id:'v_z'};if(q.a.V)B.fields.V=V;if(/^(sal|sigue)$/.test(q.id))b={type:'rep',inputs:{A:{shadow:{type:'num',fields:{N:2}}},S:{block:b}}};if(/^(siempre|hastaq|mientras)$/.test(q.id))B.inputs={...B.inputs,S:{block:{type:'sal'}}};
+  if(q.id=='hasta'||q.id=='hastaq')B.inputs={...B.inputs,C:{block:{type:'bool',fields:{A:'True'}}}};
+  const lista={block:{type:'lst',extraState:{n:2},inputs:{A0:{shadow:{type:'num',fields:{N:1}}},A1:{shadow:{type:'num',fields:{N:2}}}}}};if(q.a.L=='v'&&!['detec','notas'].includes(q.id))B.inputs={...B.inputs,L:lista};
+  if(/^regresa/.test(q.id)){j.blocks.blocks.push({type:'def',x:500,y:10,fields:{N:'f1',P:'a, b=5'},inputs:{S:{block:b}}});b={type:'fs',extraState:{f:'f1',p:['a']},inputs:{A0:{shadow:{type:'num',fields:{N:3}}}}}}
+  j.variables=[...(j.variables||[]),{name:'z',id:'v_z'}];const p0={type:'pon',fields:{V},inputs:{A:{shadow:{type:'num',fields:{N:0}}}},next:{block:b}};
+  const E=j.blocks.blocks.find(x=>x.type=='empieza');let t=E;while(t.next)t=t.next.block;t.next={block:p0};if(al)j.blocks.blocks.push({type:'empieza',x:400,y:300,next:{block:{type:'espera',inputs:{A:{shadow:{type:'num',fields:{N:50}}}}}}});
+  eq='';BL.pon(j);const code=BL.codigo().code,v=await vuelta(code);const r=await go(code);return{id:q.id,err:r.err,log:r.log.filter(x=>!/^\d|^-?[\d.]+$/.test(x)),t:r.t,d:v.mal?JSON.stringify(v.mal):v.d,fijo:v.fijo,py:v.py,code}};
+window.corto=y=>y.filter(y=>!y.a&&y.id=='rumbo0'?0:y.err||y.d||!y.fijo||y.py?.length||y.t>10).map(y=>[y.a,y.id,y.err,(y.d||'').slice(0,200),y.py,y.t].join(' | '));
+window.BL=BL;window.TABLA=TABLA;window.cab=l=>idioma(CABEZA,l);window.listo=1;
+</script>
