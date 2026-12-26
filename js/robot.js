@@ -8,7 +8,7 @@ const HEX={0:'#191b1e',1:'#0a58b0',3:'#0b8f9a',4:'#c91a1a',14:'#f3b90d',15:'#efe
 const mats={};export const material=c=>mats[c]??=new THREE.MeshStandardMaterial({color:HEX[c]||HEX[15],roughness:c=='goma'?.85:c==334||c==494?.3:.38,metalness:c==334||c==494?.6:0});
 const L=.4; // 1 unidad LDraw = 0.4 mm
 
-const P={};export const datos=(k='robot')=>P[k]??=fetch(`modelo/${k}.bin`).then(r=>{if(!r.ok)throw Error(k+'.bin');return r.arrayBuffer()}).then(b=>{
+const P={};export const datos=(k='robot')=>P[k]??=fetch(new URL(`../modelo/${k}.bin`,import.meta.url)).then(r=>{if(!r.ok)throw Error(k+'.bin');return r.arrayBuffer()}).then(b=>{
   const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o=4+n;
   const inst=h.inst.map(([part,col,step,g,...q])=>({part,col,step,g,m:new THREE.Matrix4().set(q[0]*1,q[1],q[2],q[9]*8,q[3],q[4],q[5],q[10]*8,q[6],q[7],q[8],q[11]*8,0,0,0,1)}));
   return{b,o,parts:h.parts,inst,geo:{}}});

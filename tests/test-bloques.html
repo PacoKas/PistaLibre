@@ -1,9 +1,9 @@
 <!doctype html><meta charset=utf8><div id=h style="width:900px;height:600px"></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><script type=module>
 // Pruebas de los bloques: cada bloque, y los códigos de la página de ida y vuelta
-import * as BL from './bloques.js';import{formas,TABLA,LIB}from'./tabla.js';import{CABEZA,guia,referencia}from'./guia.js';import{RETOS,codigo}from'./retos.js';import{idioma}from'./idioma.js';import{leer}from'./perfil.js';
-const w=new Worker('./worker.js',{type:'module'}),F=JSON.stringify({f:formas(),lib:LIB});let n=0;const P=new Map();let cur;
+import * as BL from'../js/bloques.js';import{formas,TABLA,LIB}from'../js/tabla.js';import{CABEZA,guia,referencia}from'../js/guia.js';import{RETOS,codigo}from'../js/retos.js';import{idioma}from'../js/idioma.js';import{leer}from'../js/perfil.js';
+const w=new Worker('../js/worker.js',{type:'module'}),F=JSON.stringify({f:formas(),lib:LIB});let n=0;const P=new Map();let cur;
 w.onmessage=({data:{type,data}})=>{if(type=='ready')window.ready=1;if(type=='fatal')window.ready=data;if(type=='bloques'){P.get(data.id)(data.r);P.delete(data.id)}if(!cur)return;if(type=='log'||type=='warn')cur.log.push(data.s);if(type=='frames')for(let i=0;i<data.length;i+=147)cur.last=data[i+1].toFixed(2)+','+data[i+2].toFixed(2);if(type=='end'){const c=cur;cur=null;c.res({err:data.err,t:data.t,p:data.score.total,log:c.log,last:c.last})}};
-const team=window.team=await(await fetch('./ejemplos/en/team.py')).text(),equipo=await(await fetch('./ejemplos/equipo.py')).text();
+const team=window.team=await(await fetch('../ejemplos/en/team.py')).text(),equipo=await(await fetch('../ejemplos/equipo.py')).text();
 const pide=o=>new Promise(r=>{const id=++n;P.set(id,r);w.postMessage({id,formas:F,...o})});
 window.go=(code,o={})=>new Promise(res=>{cur={log:[],res};w.postMessage({code,seed:1,nivel:1,intento:1,team,equipo,perfil:leer(),...o})});
 let eq='';window.abre=l=>BL.abre(document.querySelector('#h'),l,{cambia(){},ayuda:()=>'',equipo:()=>eq});

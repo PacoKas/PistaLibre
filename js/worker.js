@@ -3,14 +3,14 @@ import { Sim,init,loadMat } from './sim.js';
 const post=(type,data)=>postMessage({type,data});
 let py,mat;
 const boot=(async()=>{
-  const [p,src,,img]=await Promise.all([loadPyodide(),fetch('./py/pybricks_sim.py').then(r=>r.text()),init(),loadMat()]);mat=img;
+  const [p,src,,img]=await Promise.all([loadPyodide(),fetch('../py/pybricks_sim.py').then(r=>r.text()),init(),loadMat()]);mat=img;
   py=p;py.FS.writeFile('/home/pyodide/pybricks_sim.py',src);
   py.setStdout({batched:s=>post('log',{t:globalThis.sim?.t||0,s})});py.setStderr({batched:s=>post('log',{t:globalThis.sim?.t||0,s})});
   post('ready');
 })().catch(e=>post('fatal',String(e)));
 // de código a bloques
 let bl=null;
-async function bloques({id,code,equipo,formas,igual}){try{if(!bl){py.FS.writeFile('/home/pyodide/a_bloques.py',await fetch('./py/a_bloques.py').then(r=>r.text()));bl=py.pyimport('a_bloques');bl.prepara(formas)}post('bloques',{id,r:igual!=null?{d:bl.igual(code,igual)}:JSON.parse(bl.pasa(code,equipo))})}catch(e){post('bloques',{id,r:{s:String(e.message||e),ln:0}})}}
+async function bloques({id,code,equipo,formas,igual}){try{if(!bl){py.FS.writeFile('/home/pyodide/a_bloques.py',await fetch('../py/a_bloques.py').then(r=>r.text()));bl=py.pyimport('a_bloques');bl.prepara(formas)}post('bloques',{id,r:igual!=null?{d:bl.igual(code,igual)}:JSON.parse(bl.pasa(code,equipo))})}catch(e){post('bloques',{id,r:{s:String(e.message||e),ln:0}})}}
 onmessage=async({data})=>{
   await boot;if(!py)return;if(data.formas)return bloques(data);
   const sim=globalThis.sim=new Sim(data,post,mat);

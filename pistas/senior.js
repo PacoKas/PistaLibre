@@ -1,6 +1,6 @@
 // WRO RoboMission Senior 2026 (Mosaic Masters). Posiciones medidas sobre el archivo oficial de impresión (2362 x 1143 mm)
 // y piezas armadas ladrillo por ladrillo según las instrucciones oficiales.
-import { rect,rng,revuelve,full,touch,mid,dist,juez,adentro } from '../geom.js';
+import { rect,rng,revuelve,full,touch,mid,dist,juez,adentro } from '../js/geom.js';
 export const nombre='Senior',img='./pistas/senior.jpg';
 export const ROBOT0={x:186.4,y:186.6,a:0};
 const CO=['white','green','blue','yellow'],PINTA={white:'#f2f1ec',green:'#1f7a3d',blue:'#1b55b0',yellow:'#ffd92e'};

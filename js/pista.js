@@ -4,7 +4,7 @@ const ok=k=>PISTAS.includes(k)?k:null,lee=()=>{try{return localStorage.getItem('
 const url=ok(new URLSearchParams(globalThis.location?.search||'').get('pista'));
 if(url)try{localStorage.setItem('pista',url)}catch{}
 export const PISTA=url||ok(lee())||'elementary';
-export const D=await import(`./pistas/${PISTA}.js`);
+export const D=await import(`../pistas/${PISTA}.js`);
 // misiones: [{k, n puntos de cada pieza, fotos:[[clave, modelo, ids]]}]. Una clave junta piezas iguales que se cuentan juntas
 export const CLAVES=D.G.flatMap(g=>g.fotos.map(([k,m,ids])=>({id:k,m,ids,k:g.k,n:g.n,max:g.n*ids.length})));
 export const MAX={...Object.fromEntries(D.G.map(g=>[g.k,g.max])),total:D.G.reduce((a,g)=>a+g.max,0)};

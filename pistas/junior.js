@@ -1,6 +1,6 @@
 // WRO RoboMission Junior 2026 (Heritage Heroes). Posiciones medidas sobre el archivo oficial de impresión (2362 x 1143 mm)
 // y piezas armadas ladrillo por ladrillo según las instrucciones oficiales.
-import { rect,rng,revuelve,full,touch,pisa,mid,dist,juez,adentro } from '../geom.js';
+import { rect,rng,revuelve,full,touch,pisa,mid,dist,juez,adentro } from '../js/geom.js';
 export const nombre='Junior',img='./pistas/junior.jpg';
 export const ROBOT0={x:486.4,y:572,a:0};
 const CO=['red','green','black','blue','yellow'],COLOR=['red','green','blue','black'];

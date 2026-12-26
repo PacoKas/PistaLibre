@@ -123,7 +123,7 @@ function add(c){left('prog');file('main');leave=false;if(!/import/.test(cm.getVa
 let moved=false,lastAdd=null;
 function openRun(c,id){halt();open_({kind:'guide',name:t.guide,id},(usa(c)?'':head())+c+'\n');moved=false;left('prog');cm.scrollIntoView({line:cm.lastLine(),ch:0});if(innerWidth<=900)$('#stage').scrollIntoView({behavior:'smooth',block:'center'});when(run)}
 // ---- Correr ----
-let veces=0;function boot(){ready=false;veces++;worker=new Worker('./worker.js?pista='+PISTA,{type:'module'});worker.onmessage=on;worker.onerror=()=>{fatal=true;$('#msg').textContent=t.fatal}}
+let veces=0;function boot(){ready=false;veces++;worker=new Worker('./js/worker.js?pista='+PISTA,{type:'module'});worker.onmessage=on;worker.onerror=()=>{fatal=true;$('#msg').textContent=t.fatal}}
 const snap=()=>({code:cm.getValue(),equipo:EQ.es.v,team:EQ.en.v,seed,nivel:+$('#nivel').value,perfil:leer(),pose:[...pose],menu,lang});
 function send(intento,c){beat=0;started=false;worker.postMessage({...c,intento})}
 // si todavía carga, lo hace en cuanto esté listo

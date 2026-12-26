@@ -21,7 +21,7 @@ const NOISE=(()=>{const r=rng(4242);return Float32Array.from({length:4096},()=>r
 const bump=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=u*u*(3-2*u),t=v*v*(3-2*v),n=(a,b)=>NOISE[(a&63)*64+(b&63)];return(n(i,j)*(1-s)+n(i+1,j)*s)*(1-t)+(n(i,j+1)*(1-s)+n(i+1,j+1)*s)*t};
 let ready;export const init=()=>ready??=RAPIER.init();
 // la pista oficial a media escala: es lo que ve el sensor de piso
-export const loadMat=async()=>{const r=await fetch(D.img);if(!r.ok)throw Error('falta la pista');const b=await createImageBitmap(await r.blob()),c=new OffscreenCanvas(1181,571),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,1181,571.5);return x.getImageData(0,0,1181,571)};
+export const loadMat=async()=>{const r=await fetch(new URL("../"+D.img,import.meta.url));if(!r.ok)throw Error('falta la pista');const b=await createImageBitmap(await r.blob()),c=new OffscreenCanvas(1181,571),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,1181,571.5);return x.getImageData(0,0,1181,571)};
 // posición de los brazos: 0 abierta, 90 cerrada
 const ARMS=[{x:56,z:44,dir:1},{x:-56,z:44,dir:-1}];
 // ángulo de los brazos hacia afuera, según el motor. Hacia el positivo del motor se abren

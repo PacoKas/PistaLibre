@@ -1,5 +1,5 @@
 // WRO RoboMission Elementary 2026. Posiciones medidas sobre el archivo oficial de impresión (2362 x 1143 mm), con error de alrededor de 1 mm.
-import { rect,rng,full,touch,foot,mid,dist,juez,adentro } from '../geom.js';
+import { rect,rng,full,touch,foot,mid,dist,juez,adentro } from '../js/geom.js';
 export const nombre='Elementary',img='./pistas/elementary.jpg';
 export const ROBOT0={x:2182,y:571.5,a:180};
 const NOTE_T={yellow:[1065.5,551],black:[1221,493],red:[1381.5,526.5],green:[1549,595],blue:[1690,659],white:[1858,755.5]};
