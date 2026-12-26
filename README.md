@@ -10,7 +10,15 @@ Nothing to install and no account: open the link and press **Watch a 255-point r
 
 Every part of the page explained with numbered pictures, from your first run to preparing for a competition.
 
-![The simulator with the Elementary mat, the missions and the program](docs/1-elementary.png)
+**Elementary, ages 8 to 12: get the stage ready for a concert**
+
+![The robot completes the Elementary challenge with 255 of 255 points](docs/run-elementary.gif)
+
+| Junior, ages 11 to 15: take care of an ancient site | Senior, ages 14 to 19: build a mosaic |
+|---|---|
+| ![The robot scores 223 of 230 points in the Junior challenge](docs/run-junior.gif) | ![The robot scores 124 of 233 points in the Senior challenge](docs/run-senior.gif) |
+
+<sub>Three real runs of the example programs in the simulator, about 7 times faster. Each one lasts just under 2 minutes, and nobody drives the robot.</sub>
 
 ## Why it matters
 
