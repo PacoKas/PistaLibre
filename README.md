@@ -40,6 +40,21 @@ What this changes:
 - **More time to teach.** A coach can see what went wrong in a run instead of guessing.
 - **Two languages.** Everything is in English and Spanish.
 
+## The challenge, for people who do not know WRO
+
+The missions come from real challenges of World Robot Olympiad. In all of them, the robot has **2 minutes** to do as many missions as it can. Nobody drives it: it only follows the program the student wrote. Each piece left in its place gives points.
+
+Each age group has its own mat and its own story:
+
+| | Elementary, 8 to 12 | Junior, 11 to 15 | Senior, 14 to 19 |
+|---|---|---|---|
+| | ![Elementary mat](docs/1-elementary.png) | ![Junior mat](docs/3-junior.png) | ![Senior mat](docs/5-senior.png) |
+| **The story** | Get the stage ready for a concert | Take care of an ancient site and its museum | Build a mosaic at a construction site |
+| **The robot must** | Take each music note to its color, put the instruments on stage, connect the cables and place the microphone | Guide the visitors, rebuild the towers, take the artefacts to the museum and clear the dirt | Place 12 tiles on their color, deliver 40 pieces of cement and put the tools in their place |
+| **What makes it hard** | The notes change order in each round, so the robot has to read their colors | The tops of the yellow towers must be lifted onto their base without tipping anything over | The mosaic changes in each round, and there is hardly time for all the pieces |
+
+The page explains this too: on the first visit, and always in **The WRO challenge**, below the mat.
+
 ## Use it in one minute
 
 ![The simulator with each part numbered](docs/guide-screen.png)

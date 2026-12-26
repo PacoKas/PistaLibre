@@ -292,3 +292,6 @@ header select{border-color:transparent;padding-left:8px;font-weight:600}
 @media(max-width:1180px){.cap{flex-direction:column;align-items:stretch;gap:0}.cap small{font-size:11px;line-height:1;padding-left:8px}.cap #pista,.cap #robot{padding-top:1px;padding-bottom:3px}}
 @media(max-width:560px){header:has(#pista) .cap{order:2;flex:1 1 40%}.cap select{width:100%;max-width:none!important}}
 .opts select,#slots select,#orden select{padding-right:27px}
+/* el reto explicado: una frase en la primera visita y la pestaña con las tres categorías */
+#pasos{flex-wrap:wrap;gap:0 14px}#pasos p{flex:1 1 100%;margin:0;padding:9px 10px 0;line-height:1.4}
+#wro section{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}#wro>p+p{margin-top:8px}#wro small{color:var(--soft);font-size:13px}#wro h3{margin:1px 0 6px;font-size:19px;line-height:1.25}#wro ul{margin:0 0 8px;padding-left:18px}#wro li{margin:3px 0}#wro section button{margin-top:10px}

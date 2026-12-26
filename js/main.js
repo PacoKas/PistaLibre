@@ -13,7 +13,7 @@ import { RETOS,LUGARES,SALIDA,ZONA,codigo } from './retos.js';
 import { avisos } from './avisos.js';
 import { movimientos,resumen } from './reporte.js';
 import { misiones } from './misiones.js';
-import { T,EX as TODOS } from './textos.js';
+import { T,EX as TODOS,RETOWRO } from './textos.js';
 import { formas,LIB } from './tabla.js';
 import * as BL from './bloques.js';
 import { competir } from './competir.js';
@@ -151,7 +151,7 @@ function line(l){if(l.f){if(playing)beep(l);return}const d=el('div',{className:l
   const m=l.err&&/^(?:Línea|Line) (\d+)/.exec(l.s);if(!edited&&(m||de)&&(de||+m[1])<=cm.lineCount()){if(m)mark();const v=de||+m[1];for(const n of new Set([v,m?+m[1]:v]))marks.push([cm.addLineClass(n-1,'background','bad'),'bad']);if(modo=='b')BL.marca(mapa[v-1],true);reveal(v-1)}}
 function beep({f,d,v=100}){try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.0006*v;o.frequency.value=f;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+Math.min(d,1000)/1000)}catch{}}
 function clear(){frames=[Float32Array.from(first())];hubs=[];shownHub='';$('#hub').hidden=true;logs=[];nlog=0;cur=0;shown=0;ended=null;told=false;goto=null;wait4=null;$('#log').textContent='';document.body.classList.remove('habla');mv=-1;$('#msg').textContent='';$('#seek').value=0;mark();view.reset(seed);result()}
-function run(old){if(five?.on)return;if(running||playing){stop();return}if(queue){queue=null;$('#msg').textContent='';buttons();return}if(!ready){when(run);return}const c=old?.code?old:snap();if(c.seed!=seed){seed=c.seed;slots()}if(pm&&cm.getValue()!=pm){pm=null;paso('2')}paso('1');clear();view.show(frames[0],frames[0],0);frames=[];running=playing=true;edited=c.code!=cm.getValue();cfg=c;setTool(null);M_.suelta();if(!reto&&$('#tabs .on').dataset.tab=='what')panel(false);
+function run(old){if(five?.on)return;if(running||playing){stop();return}if(queue){queue=null;$('#msg').textContent='';buttons();return}if(!ready){when(run);return}const c=old?.code?old:snap();if(c.seed!=seed){seed=c.seed;slots()}if(pm&&cm.getValue()!=pm){pm=null;paso('2')}paso('1');clear();view.show(frames[0],frames[0],0);frames=[];running=playing=true;edited=c.code!=cm.getValue();cfg=c;setTool(null);M_.suelta();if(!reto&&['what','wro'].includes($('#tabs .on').dataset.tab))panel(false);
   if(ran&&!$('#same').checked)$('#intento').value=(+$('#intento').value||0)+1;ran=true;runLevel=c.nivel;if(!$('#views .on'))$('#views button').click();
   send(Math.max(1,Math.floor(+$('#intento').value)||1),c);buttons()}
 function stop(){playing=false;if(five?.on){five.on=false;fives()}if(running){worker.terminate();running=false;boot()}ended??={score:null};if(ended.rep)told=true;if(frames.length)$('#seek').max=Math.max(end(),.02);buttons();result()}
@@ -220,13 +220,17 @@ async function cargaEquipo(){await Promise.all([[EQ.es,'equipo.py'],[EQ.en,'en/t
 // al elegir otro robot: lo que es de la página se arma de nuevo; los programas propios solo se cambian si se pide
 function robot(){halt();misEj();view.robot(leer().cuerpo);for(const q of Object.values(EQ)){const igual=q.v==q.o;q.o=fit(q.b);if(igual)q.v=q.o}loading=true;cm2.setValue(Q.v);loading=false;const g=src?.kind=='guide'&&src.id&&guia(lang,leer()).flatMap(s=>s.e).find(e=>e.id==src.id);if(src?.kind=='ex')example(EX.some(e=>e[0]==src.f)?src.f:EX.at(-1)[0]);else if(g)put((usa(g.c)?'':head())+g.c+'\n');else if(src?.kind=='reto'&&reto)put(fit(codigo(reto,lang)));else if(src&&src.kind!='mine')put(fit(cm.getValue()));clear();guide();list();lint();fives();barra(lang,robot);verb_()}
 // el botón de la vuelta completa: la de este robot, o la del robot de esta pista
-function verb_(){pasos();const v=ver_();if(v)$('#ver').textContent=t.ver255(v.puntos)}
+function verb_(){pasos();wro();const v=ver_();if(v)$('#ver').textContent=t.ver255(v.puntos)}
 // ---- Primeros pasos: una tira de instructivo que se ve hasta completarla o cerrarla ----
 let pm=null; // pm: el ejemplo del paso 2 tal como se abrió, para saber cuándo lo cambian
 const hechos=()=>(store.get('pasos')||'').split(','),paso=k=>{const L=hechos();if(L.includes('x')||L.includes(k))return;store.set('pasos',[...L,k].filter(Boolean).join());pasos()};
 function pasos(){const u=$('#pasos'),L=hechos(),v=ver_(),sig=['1','2','3'].find(k=>!L.includes(k));u.hidden=L.some(Boolean)||K.on;$('#ver').hidden=!v;if(u.hidden)return;
   const F={1:()=>{paso('1');$('#ver').click()},2:async()=>{halt();quit();panel(false);await example(EX[0][0]);pm=cm.getValue();const c=cm.getValue().split('\n').findIndex(l=>/straight\(\d+/.test(l));if(modo!='b'&&c>=0){const m=/straight\((\d+)/.exec(cm.getLine(c)),i=m.index+9;cm.focus();cm.setSelection({line:c,ch:i},{line:c,ch:i+m[1].length});cm.scrollIntoView({line:c,ch:0},90)}$('#msg').textContent=t.paso2;if(innerWidth<=900)$('#left').scrollIntoView({behavior:'smooth'})},3:()=>go(RETOS.find(r=>!done().includes(r.id))||RETOS[0])};
-  u.replaceChildren(el('ol',{},...['1','2','3'].map(k=>el('li',{className:(L.includes(k)?'ya ':'')+(k==sig?'sig':'')},el('button',{onclick:F[k]},el('b',{textContent:L.includes(k)?'✓':k}),el('span',{},el('strong',{textContent:k=='1'?t.pas[0](v&&(v.puntos||MAX.total)):t.pas[k-1]}),el('small',{textContent:t.pasd[k-1]})))))),el('button',{id:'pasosx',textContent:sig?t.pasx:t.pasf,onclick:()=>{store.set('pasos','x');pasos()}}))}
+  const Q3=RETOWRO[lang][PISTA];u.replaceChildren(el('p',{},Q3.k+' ',el('button',{className:'link',textContent:t.wro3,onclick:()=>{tab('wro');panel(true);if(innerWidth<=900)$('#drawer').scrollIntoView({behavior:'smooth'})}})),el('ol',{},...['1','2','3'].map(k=>el('li',{className:(L.includes(k)?'ya ':'')+(k==sig?'sig':'')},el('button',{onclick:F[k]},el('b',{textContent:L.includes(k)?'✓':k}),el('span',{},el('strong',{textContent:k=='1'?t.pas[0](v&&(v.puntos||MAX.total)):t.pas[k-1]}),el('small',{textContent:t.pasd[k-1]})))))),el('button',{id:'pasosx',textContent:sig?t.pasx:t.pasf,onclick:()=>{store.set('pasos','x');pasos()}}))}
+// El reto explicado: primero el de esta pista y luego los otros dos
+function wro(){const X=RETOWRO[lang],v=ver_();$('#wro').replaceChildren(el('p',{textContent:X.p[0]}),el('p',{textContent:X.p[1]}),...[PISTA,...['elementary','junior','senior'].filter(k=>k!=PISTA)].map(k=>{const c=X[k],yo=k==PISTA;
+  return el('section',{className:yo?'yo':''},el('small',{textContent:`${c.n} · ${c.e}`+(yo?` · ${t.wroh}`:'')}),el('h3',{textContent:c.t}),el('ul',{},...c.m.map(x=>el('li',{textContent:x}))),el('p',{textContent:c.d}),
+    yo?v?el('button',{className:'main',textContent:t.pas[0](v.puntos||MAX.total),onclick:()=>{panel(false);paso('1');$('#ver').click()}}):'':el('button',{textContent:t.wrob,onclick:()=>{const s=$('#pista');s.value=k;s.dispatchEvent(new Event('change'))}}))}))}
 function ver_(){const k=leer().cuerpo;return k?D.verRobot?.cuerpo==k?D.verRobot:null:D.ver}
 function ajusta(){const c=fit(cm.getValue());if(usa(c))setEquipo(fit(Q.v));cm.setValue(c);list();$('#note').textContent=t.fitted(leer().nombre)}
 function put(code){file('main');loading=true;cm.setValue(code);cm.clearHistory();loading=false;edited=cfg?cfg.code!=code:false;moved=false;lastAdd=null;mark();lint()}

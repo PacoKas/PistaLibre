@@ -5,6 +5,7 @@ Everything the page can do, from your first run to preparing for a competition.
 [Open PistaLibre](https://pacokas.github.io/PistaLibre/) · [Back to the README](README.md)
 
 **Start here**
+- [What is the challenge?](#what-is-the-challenge)
 - [Your first 5 minutes](#your-first-5-minutes)
 - [The screen, part by part](#the-screen-part-by-part)
 - [Age group and robot: what is the difference?](#age-group-and-robot-what-is-the-difference)
@@ -29,6 +30,42 @@ Everything the page can do, from your first run to preparing for a competition.
 - [Questions and problems](#questions-and-problems)
 
 ---
+
+## What is the challenge?
+
+The missions come from real challenges of World Robot Olympiad. In all of them, the robot has **2 minutes** to do as many missions as it can. Nobody drives it: it only follows the program the student wrote. Each piece left in its place gives points.
+
+**Elementary, ages 8 to 12: get the stage ready for a concert**
+- Take each music note to the square of its color.
+- Put the instruments on the stage.
+- Connect the cables next to the speakers.
+- Place the microphone next to the amplifier.
+- Do not move the speakers, the amplifier or the clef.
+
+The notes change order in each round, so the program cannot just repeat the same path: the robot has to read their colors.
+
+**Junior, ages 11 to 15: take care of an ancient site**
+- Guide each visitor to the right area.
+- Rebuild the red and yellow towers.
+- Take the artefacts to their place in the museum.
+- Clear the dirt off the old cobblestones.
+- Do not move the barriers or the parrot.
+
+The tops of the yellow towers must be lifted and set down on their base without tipping anything over.
+
+**Senior, ages 14 to 19: build a mosaic**
+- Place 12 tiles inside the frame, each on its color.
+- Deliver 40 pieces of cement to the strip of their color.
+- Take the three tools to their place.
+- Do not move the barriers or drop their balls.
+
+The mosaic changes in each round, there are more than 50 pieces, and there is hardly time for all of them.
+
+You can read this on the page at any time: open **The WRO challenge**, below the mat. From there you can also open the other two mats. The points of each mission are in [Missions and points](#missions-and-points).
+
+![The WRO challenge, explained next to the mat](docs/guide-wro.png)
+
+> **Challenges** (above the program) is something else: a list of short exercises to learn step by step.
 
 ## Your first 5 minutes
 
@@ -62,7 +99,7 @@ Everything the page can do, from your first run to preparing for a competition.
 | **16** | Speed | From ¼× to 8×. It only changes how fast you watch, not the result |
 | **17** | Set up the mat | Starting point, measuring, piece order and difficulty |
 | **18** | Paths | Pink: where the robot really went. Blue: where the program thinks it went |
-| **19** | Result, Test 5 times, Moves, Charts, Guide | Everything to understand the run |
+| **19** | The WRO challenge, Result, Test 5 times, Moves, Charts, Guide | The story of the mat, and everything to understand the run |
 | **20** | Command help | Explains the command where your cursor is |
 
 ## Age group and robot: what is the difference?
