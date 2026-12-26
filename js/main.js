@@ -359,4 +359,6 @@ cm2.on('change',()=>{if(loading)return;const era=Q.v!=Q.o;Q.v=cm2.getValue();sto
 clear();boot();texts();tab('what');left('prog');const listos=start();addEventListener('hashchange',()=>{if(/^#p=/.test(location.hash))location.reload()});if(location.hash=='#guia'){history.replaceState(null,'',location.pathname);openGuide()}requestAnimationFrame(loop);
 // HEAD no pasa por la copia guardada: si falla, lo que se ve es esa copia y puede ser vieja
 fetch('index.html',{method:'HEAD',cache:'no-store'}).then(()=>{$('#copia').hidden=true},()=>{$('#copia').hidden=false});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{sinred=true;$('#off').textContent=t.offline}).catch(()=>{});
+// la copia para usar sin internet espera a que el simulador esté listo: si no, la primera visita descarga todo dos veces a la vez
+if('serviceWorker'in navigator){const S=navigator.serviceWorker,copia=()=>S.register('./sw.js').then(()=>S.ready).then(()=>{sinred=true;$('#off').textContent=t.offline}).catch(()=>{});
+  if(S.controller)copia();else{const q=setInterval(()=>{if(ready||performance.now()>12e4){clearInterval(q);copia()}},500)}}
