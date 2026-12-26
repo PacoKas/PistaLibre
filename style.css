@@ -295,3 +295,4 @@ header select{border-color:transparent;padding-left:8px;font-weight:600}
 /* el reto explicado: una frase en la primera visita y la pestaña con las tres categorías */
 #pasos{flex-wrap:wrap;gap:0 14px}#pasos p{flex:1 1 100%;margin:0;padding:9px 10px 0;line-height:1.4}
 #wro section{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}#wro>p+p{margin-top:8px}#wro small{color:var(--soft);font-size:13px}#wro h3{margin:1px 0 6px;font-size:19px;line-height:1.25}#wro ul{margin:0 0 8px;padding-left:18px}#wro li{margin:3px 0}#wro section button{margin-top:10px}
+#pasos.una p{flex:1 1 0;padding:8px 10px}#pasos p .link+.link{margin-left:14px}

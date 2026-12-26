@@ -15,6 +15,7 @@ Everything the page can do, from your first run to preparing for a competition.
 - [Examples and your own programs](#examples-and-your-own-programs)
 - [Challenges](#challenges)
 - [Help with commands](#help-with-commands)
+- [Your first mission, step by step](#your-first-mission-step-by-step)
 
 **Run and understand**
 - [Run a program](#run-a-program)
@@ -27,6 +28,7 @@ Everything the page can do, from your first run to preparing for a competition.
 - [Calibrate: make it behave like your robot](#calibrate-make-it-behave-like-your-robot)
 - [Missions and points](#missions-and-points)
 - [From beginner to expert](#from-beginner-to-expert)
+- [For teachers](#for-teachers)
 - [Questions and problems](#questions-and-problems)
 
 ---
@@ -42,7 +44,7 @@ The missions come from real challenges of World Robot Olympiad. In all of them, 
 - Place the microphone next to the amplifier.
 - Do not move the speakers, the amplifier or the clef.
 
-The notes change order in each round, so the program cannot just repeat the same path: the robot has to read their colors.
+Four of the six notes change places in each round, so the program cannot just repeat the same path: the robot has to read their colors.
 
 **Junior, ages 11 to 15: take care of an ancient site**
 - Guide each visitor to the right area.
@@ -71,8 +73,8 @@ You can read this on the page at any time: open **The WRO challenge**, below the
 
 1. Open the page and press **Watch a 255-point run**. The robot does the whole Elementary mat by itself.
 2. In the program menu, choose **1. First steps** and press **Start**.
-3. In the code, change `robot.straight(400)` to `robot.straight(250)` and press **Start** again. The robot now drives less. Your version was saved as a copy, so the example is still there.
-4. Press **Blocks** to see the same program as blocks.
+3. Under **when started**, find the first blue block, `drive 400 mm`. Change 400 to 250 and press **Start** again. The robot now drives less. Your version was saved as a copy, so the example is still there.
+4. Press **Code** to see the same program in Python. There, the block is `robot.straight(250)`.
 5. Open **Challenges** and start the first one: **Drive half a meter**.
 
 ## The screen, part by part
@@ -123,6 +125,8 @@ Some missions, such as the yellow towers in Junior and the mosaic in Senior, nee
 
 ![The blocks view, with the Drive group open](docs/guide-blocks.png)
 
+The Elementary mat opens in blocks the first time, and Junior and Senior open in code. After that, the page remembers what you used last.
+
 **To switch,** press **Blocks** or **Code** above the editor. They are the same program: change one and the other follows.
 
 **With blocks**
@@ -137,7 +141,7 @@ Some missions, such as the yellow towers in Junior and the mosaic in Senior, nee
 - Possible mistakes are listed under the editor before you run the program.
 - **Ctrl + Enter** starts the program.
 
-**team.py** is for functions you want to use in several programs. Write them there and begin your program with `from team import *`.
+**team.py** is for functions you want to use in several programs. Begin your program with `from team import *` to use them. It already includes some, such as `drive`, `turn`, `line`, `open_claw` and `close_claw`. Be careful with the units: `drive(50, 0)` uses **centimeters**, and `robot.straight(500)` uses **millimeters**.
 
 ## Examples and your own programs
 
@@ -170,7 +174,7 @@ Challenges are short exercises, in order of difficulty. Press **Start** and the 
 |---|---|
 | **Move** | Drive half a meter, turn around, drive a square |
 | **Do missions** | Read a color, grab a piece and take it to its place. They are different on each mat |
-| **Control the robot yourself** | Program a PID to drive straight, turn 90 degrees and follow a line |
+| **Control the robot yourself** (advanced) | Program a PID, which makes the robot correct itself when it goes off its path: drive straight, turn 90 degrees and follow a line. To follow the line, use the Elementary robot, because it has a floor sensor |
 | **Put it together** | Pass a number of points with one program |
 
 ![An open challenge](docs/guide-challenge.png)
@@ -184,6 +188,53 @@ There are three ways to learn a command without leaving your program:
 - **Open Guide** to search, choose a topic or press **See all commands**.
 
 Each example in the guide has buttons to open it in the simulator or add it to your program. The guide also covers how to move your program to a real robot.
+
+### The commands you will use most
+
+| To… | Write | Remember |
+|---|---|---|
+| Drive | `robot.straight(200)` | Millimeters: 10 mm are 1 cm. A negative number drives backwards |
+| Turn | `robot.turn(90)` | Degrees. Positive turns right and negative turns left |
+| Open the claw | `front_claw.run_target(550, 50)` | On the Elementary robot, 0 is fully open and 100 is closed |
+| Close the claw | `front_claw.run_until_stalled(550, then=Stop.HOLD, duty_limit=50)` | It closes until it holds something |
+| Wait | `wait(500)` | Milliseconds: 1000 are 1 second |
+| Show a value | `print(robot.distance())` | It appears in **Program messages** |
+
+## Your first mission, step by step
+
+You are going to take the **green note** to its square on the Elementary mat. It is worth 20 points.
+
+**1. Prepare it.** Press **New** and then **Code**. Open **Set up the mat** and choose **Facing the green note** in **Starting point**. In **More options**, change **Mode** to **Ideal**, so that nothing varies while you learn.
+
+**2. Measure.** Press **Measure** and select the robot and then the green note. It is about 180 mm away, **from center to center**. You must not drive all 180, or the robot will push the note: the claw holds it about 87 mm in front of the center of the robot. So, 180 − 87 = **93 mm**.
+
+**3. Grab the note.** Write this at the end of the program and press **Start**:
+
+```python
+front_claw.run_target(550, 50)      # half open, so it does not touch the other notes
+robot.straight(93)                  # get close
+front_claw.run_until_stalled(550, then=Stop.HOLD, duty_limit=50)   # close
+robot.straight(-93)                 # go back with the note
+```
+
+**4. Take it to its square.** The green square is 77 mm to the robot's left, and behind it. Add this and run it again:
+
+```python
+robot.turn(-90)                     # turn left
+robot.straight(77)
+robot.turn(-90)                     # now it faces the green square
+robot.straight(219)
+front_claw.run_target(550, 50)      # let go
+robot.straight(-150)                # move away
+```
+
+**5. Read the Result.** You get 10 of 20 points. **Result** says that the note ended on the edge, 27 mm from the center: the robot went too far.
+
+**6. Fix it.** The square is 285 mm away, center to center, and the claw holds the note 87 mm in front: 285 − 87 = **198 mm**. Change 219 to 198 and run it again. Now you get the 20 points.
+
+**7. Make it reliable.** Change **Mode** back to **Realistic** and use **Test 5 times**.
+
+Any other mission works the same way: measure, subtract the distance to the claw, grab, carry, let go and read the Result. To start from the official start, look at the example **3. Deliver a note**, which first backs into the wall to straighten the robot.
 
 ## Run a program
 
@@ -200,11 +251,11 @@ Each example in the guide has buttons to open it in the simulator or add it to y
 | | Option | What it is for |
 |---|---|---|
 | **1** | Starting point | Begin at the official start, in front of a mission, or anywhere with **Choose on the mat**. Useful to practice one part without running everything |
-| **2** | Measure | Select two points to get the distance, also as seen from the robot: how far forward and how far to the side |
+| **2** | Measure | Select two points to get the distance, also as seen from the robot: how far forward and how far to the side. It measures **from center to center**, so stop earlier to leave room for the claw |
 | **3** | Names | Shows the name of each piece and where it goes |
 | **4** | Note order | Opens the row marked **9**. In Junior and Senior it changes the colors of those mats |
 | **5** | Mode | How difficult the conditions are |
-| **6** | Attempt number | Each number has its own small variations. The same number always gives the same result |
+| **6** | Attempt number | Each number has its own small variations. With the same program, robot, mode, starting point and draw, the same number gives the same result |
 | **7** | Repeat this attempt | Keeps the same conditions, so you can tell if your change really fixed the problem |
 | **8** | Show path and marks | Shows or hides the lines on the mat |
 | **9** | Order of the pieces | Choose each color, or press **Shuffle** |
@@ -234,7 +285,7 @@ For each piece that missed, you get the points lost, how far it was from its pla
 
 ![Five attempts of the same program](docs/guide-five.png)
 
-One good run may be luck. This runs your program five times with different conditions and tells you how often it works and what fails. Check **Change the note order on every attempt** to make it harder. **Watch** opens any of the five.
+One good run may be luck. This runs your program five times with different conditions and tells you how often it works and what fails. Check **Change the note order on every attempt** to make it harder. **Watch** opens any of the five. It also checks **Repeat this attempt**, so uncheck it when you want new conditions again.
 
 ### Moves
 
@@ -272,7 +323,7 @@ Compete runs your program like in a tournament:
 
 The report shows your best round, the average, **what to improve first**, and each mission and round. **See what happened** opens a round so you can study it. You can also print the report or save it as a PDF, and download the data.
 
-**To know if a change made your program better,** compete, change the program, and compete again with **Repeat the same rounds**. The draw and the conditions are the same, so the report compares both versions fairly.
+**To know if a change made your program better,** compete, change the program, press **New competition** and check **Repeat the same rounds as last time**. The draw and the conditions are the same, so the report compares both versions fairly.
 
 ## The Robot page
 
@@ -311,7 +362,7 @@ The robots start with typical values. If you have a real robot, this page makes 
    | **2. Ten turns by the wheels** | See how much it went over or under | Distance between the wheels |
    | **3. Ten turns of the gyro** | Turn the robot by hand | How much the gyro is off in each turn |
    | **4. Grip** | Tilt a board until the robot slides | Grip of the wheels |
-   | **5. Difference between motors** | Run both motors in the air | How much faster one is than the other |
+   | **5. Difference between motors** | Run both motors in the air | How much faster or slower each motor is than the typical one |
 
 4. Press **Use this result** in each test. Do them in order: test 2 depends on the wheel from test 1.
 5. Copy the lines from **Copy this into your program**. This way, 100 mm mean the same in the simulator and on your robot.
@@ -327,8 +378,8 @@ Every run lasts 2 minutes, and the missions can be done in any order. The score 
 | Mission | Points |
 |---|---|
 | Notes on the square of their color | 20 each, 10 on the edge |
-| Cables next to a speaker | 15 each |
-| Microphone next to the amplifier | 20 |
+| Cables next to a speaker | 15 each, 5 if they only touch the area |
+| Microphone next to the amplifier | 20, 10 on the edge |
 | Instruments on the stage | 15 each |
 | Do not move the clef, the speakers or the amplifier | 10 each |
 
@@ -358,8 +409,8 @@ The missions and their scoring belong to World Robot Olympiad.
 
 1. **Get to know it.** Run the examples and change one number at a time.
 2. **Do the challenges in order,** at least up to taking a piece to its place.
-3. **Solve one mission** with your own program. Use **Measure** to get the distances and **Starting point** to begin near it.
-4. **Make it reliable.** Use **Test 5 times**. If it only works sometimes, look at **Moves** to find the first large difference. Squaring the robot against a wall removes accumulated errors.
+3. **Solve one mission** with your own program, as in [Your first mission](#your-first-mission-step-by-step). Then try another one by yourself.
+4. **Make it reliable.** Use **Test 5 times**. If it only works sometimes, look at **Moves** to find the first large difference. Backing the robot into a wall straightens it and removes accumulated errors: the example **3. Deliver a note** shows how.
 5. **Join missions** from the official start, and move what you repeat to `team.py`.
 6. **Fix one thing at a time.** Check **Repeat this attempt**, change one thing and compare.
 7. **Try Hard mode** and change the order of the pieces.
@@ -367,13 +418,30 @@ The missions and their scoring belong to World Robot Olympiad.
 9. **Learn to control the robot yourself** with the PID challenges and the charts.
 10. **Take it to your robot.** Do the calibration, copy its lines into your program and send it to the hub with Pybricks. Expect to adjust some distances on the real mat.
 
+## For teachers
+
+**A first class of 50 minutes**
+
+| Minutes | Activity |
+|---|---|
+| 5 | Read **The WRO challenge** together and watch a full run |
+| 10 | Everyone opens **1. First steps**, changes a distance and compares the path |
+| 20 | Challenges 1 to 3: half a meter, turn around and drive a square |
+| 10 | Two students show their program, and the group looks for what to improve in **Result** |
+| 5 | Everyone saves their program |
+
+- **To hand in work,** students use **More > Copy link**, or **Download** and name the file after themselves.
+- **To see how each one did,** open their link and use **Test 5 times**, or ask for the **Compete** report as a PDF. There is no page where you can see the whole group.
+- **If several students share a computer,** they also share the programs saved in that browser. Ask them to put their name on each program and download a copy, or use one browser profile per student.
+- **If the internet is slow,** open the page once on each computer before the class and wait until it says **Available offline in this browser**, at the bottom of the **Result** panel. The first visit downloads about 12 MB.
+
 ## Questions and problems
 
 **Do I need a robot?** No. Everything runs in the browser.
 
 **Do I need an account?** No.
 
-**Does it work without internet?** Yes, after the first visit, in the same browser.
+**Does it work without internet?** Yes, in the same browser, once the first visit has finished downloading everything. The page tells you at the bottom of the **Result** panel.
 
 **Does it work on a phone?** Yes, although writing programs is easier on a computer.
 

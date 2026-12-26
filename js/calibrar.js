@@ -1,5 +1,6 @@
 // Medidas del robot real: se escriben o salen de las pruebas, y el simulador las usa.
 import { TIPICO,LIMITES,leer,guardar,limpio,agregar,adapta } from './perfil.js';
+import { CUERPOS } from './cuerpos.js';
 import { barra } from './barra.js';
 import { idioma } from './idioma.js';
 import { recta,vueltas,giroscopio,agarre,motores } from './cuentas.js';
@@ -91,7 +92,7 @@ function code(){return idioma(`robot = DriveBase(izquierdo, derecho, wheel_diame
 function fill(){for(const k in t.f)$('#f_'+k).value=P[k];$('#nombre').value=P.nombre;$('#out').textContent=code()}
 async function copy(s,b){try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}const o=b.textContent;b.textContent=t.copied;setTimeout(()=>b.textContent=o==t.copied?t.copy:o,1200)}
 $('#nombre').onchange=e=>{P={...P,nombre:e.target.value};store();barra(lang,otro)};$('#copy').onclick=e=>copy(code(),e.target);
-$('#reset').onclick=()=>change({...TIPICO,nombre:P.nombre,puertos:P.puertos});$('#undo').onclick=()=>{if(prev){P=prev;prev=null;store()}$('#undo').hidden=true};
+$('#reset').onclick=()=>change({...TIPICO,...CUERPOS[P.cuerpo]?.ficha,cuerpo:P.cuerpo,nombre:P.nombre,puertos:P.puertos});$('#undo').onclick=()=>{if(prev){P=prev;prev=null;store()}$('#undo').hidden=true};
 $('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,2)],{type:'application/json'}));a.download='robot.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#load').onclick=()=>$('#file').click();$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||typeof j!='object'||!('llanta'in j))throw 0;const l=limpio(j),bad=Object.keys(LIMITES).filter(k=>k in j&&Number(j[k])!==l[k]).map(k=>t.f[k][0].toLowerCase());P=agregar(l);prev=null;$('#undo').hidden=true;text();say(t.opened(P.nombre)+(bad.length?' '+t.clip(bad.join(', ')):''),true)}catch{say(t.badfile,true)}};
 $('#lang').onclick=()=>{lang=lang=='es'?'en':'es';try{localStorage.setItem('lang',lang)}catch{}text()};text();

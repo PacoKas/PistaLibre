@@ -20,6 +20,10 @@ Every part of the page explained with numbered pictures, from your first run to 
 
 <sub>Three real runs of the example programs in the simulator, about 7 times faster. Each one lasts just under 2 minutes, and nobody drives the robot.</sub>
 
+**Why 124 of 233 in Senior?** By WRO rules, a run lasts only 2 minutes, and the Senior mat has more than 50 pieces. This example ends at 1:57. It puts the three tools in their place, places 6 of the 12 mosaic tiles and delivers three of the four cement colors. It does not read the mosaic colors, so each tile earns only part of its points.
+
+The hardware also sets a limit. A SPIKE Prime hub has six ports, and this robot already uses all of them: two wheels, two arms, a lift and a sensor. WRO lets teams [choose any controller](https://www.wro-association.org/competition/open-category/), and from what I see as a coach, the top teams tend to use other hardware. I chose SPIKE Prime because I think it is the best option for teaching. Finding a faster route is the challenge left for students.
+
 ## Why it matters
 
 I coach children who compete in [World Robot Olympiad](https://wro-association.org/) (WRO), a robotics competition for students in more than 95 countries. In its RoboMission category, teams build and program a robot that solves missions on a mat by itself. Students take part from age 8 to 19.
@@ -59,7 +63,7 @@ Each age group has its own mat and its own story:
 | | ![Elementary mat](docs/1-elementary.png) | ![Junior mat](docs/3-junior.png) | ![Senior mat](docs/5-senior.png) |
 | **The story** | Get the stage ready for a concert | Take care of an ancient site and its museum | Build a mosaic at a construction site |
 | **The robot must** | Take each music note to its color, put the instruments on stage, connect the cables and place the microphone | Guide the visitors, rebuild the towers, take the artefacts to the museum and clear the dirt | Place 12 tiles on their color, deliver 40 pieces of cement and put the tools in their place |
-| **What makes it hard** | The notes change order in each round, so the robot has to read their colors | The tops of the yellow towers must be lifted onto their base without tipping anything over | The mosaic changes in each round, and there is hardly time for all the pieces |
+| **What makes it hard** | Four of the six notes change places in each round, so the robot has to read their colors | The tops of the yellow towers must be lifted onto their base without tipping anything over | The mosaic changes in each round, and there is hardly time for all the pieces |
 
 The page explains this too: on the first visit, and always in **The WRO challenge**, below the mat.
 
@@ -102,7 +106,7 @@ The behavior is not a fixed rule such as "slip 5% above a certain speed". It is 
 
 | What | Where it comes from |
 |---|---|
-| **Motors and control** | The [open-source code of Pybricks](https://github.com/pybricks/pybricks-micropython/tree/master/lib/pbio), the software that runs on the real hub: its motor models, acceleration ramps, PID rules and gains. |
+| **Motors and control** | The [open-source code of Pybricks](https://github.com/pybricks/pybricks-micropython/tree/master/lib/pbio), the software that runs on the real hub: its model of the large motor, acceleration ramps, PID rules and gains. The medium motor is adapted from that model. |
 | **Differences between motors** | LEGO lists up to ±15% in the speed of the [large motor](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltb9abb42596a7f1b3/5f8801b5f4c5ce0e93db1587/le_spike-prime_tech-fact-sheet_45602_1hy19.pdf?locale=en-us). By default, the left motor is 4% faster and the right one 3% slower than the model. |
 | **Play in the gears** | LEGO lists up to ±3° for sensor error and gear play together. The simulator starts with 2.5° of play. |
 | **Color sensor height** | LEGO gives 16 mm as the best [reading distance](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt62a78c227edef070/5f8801b9a302dc0d859a732b/techspecs_techniccolorsensor.pdf?locale=en-us). The simulator starts there, and the reading gets worse when the sensor is too high or too low. |
@@ -127,7 +131,7 @@ Some values depend on each robot and mat, such as weight, grip, friction, batter
 - Go back to any moment of the run, measure distances on the mat and change the order of the pieces.
 
 **Understand**
-- Each missed point shows what happened to the piece, the cause, what to try, the moment on the mat and the line of the program.
+- Each piece the robot tried and missed shows what happened, the likely cause, what to try, the moment on the mat and the line of the program.
 - **Test 5 times** tells you if a program is reliable or was just lucky.
 - A list of moves and charts of the motors and sensors.
 - Warnings for physical problems: a claw blocking a sensor, slipping wheels, a stalled motor, a crash with the wall or a floor sensor that is too high.
@@ -150,7 +154,7 @@ Everything runs on the student's computer, with no server behind it.
 4. The mat is scored (`js/score.js`, `pistas/`) and the run becomes an explanation (`js/porque.js`, `js/diag.js`).
 5. three.js draws everything (`js/view.js`).
 
-The same program with the same draw and attempt number always gives the same result, so a failure can be studied and fixed.
+The same program, with the same robot, mode, starting point, draw and attempt number, gives the same result, so a failure can be studied and fixed. The only exception is a program that uses random numbers.
 
 ### Results of the examples
 
@@ -162,7 +166,7 @@ Measured in the simulator, in *Realistic* mode:
 | Junior | 230 | about 204 |
 | Senior | 233 | about 115 |
 
-The Senior example does not try the whole challenge, so there is room for students to improve it.
+The Senior example does not try the whole challenge, for the reasons explained below the first images. There is room for students to improve it.
 
 ## Folders
 
@@ -186,6 +190,9 @@ This is only for people who want to change the code. With Python 3 installed, ru
 ## Good to know
 
 - It works on phones, but writing programs is easier on a computer.
+- The first visit downloads about 12 MB. After that it works offline: wait until the page says **Available offline in this browser**, at the bottom of the **Result** panel.
+- It needs an up-to-date browser with 3D graphics (WebGL).
+- Teachers: the guide has a [plan for a first class](GUIDE.md#for-teachers).
 
 ## Tools and credits
 

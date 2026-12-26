@@ -29,7 +29,8 @@ const cmo={mode:'python',lineNumbers:true,lineWrapping:true,indentUnit:4,extraKe
 // el archivo de funciones se llama equipo.py en español y team.py en inglés. v: su texto · o: el original para el robot activo · b: el original
 let ed=cm;const EQ={es:{f:'equipo',v:'',o:'',b:''},en:{f:'team',v:'',o:'',b:''}};let Q=EQ[lang];
 // modo: b bloques, c código · bcode: el código que muestran los bloques · mapa: línea → bloque
-let modo=store.get('modo')=='b'?'b':'c',grande=false,bcode=null,mapa=[],deB=false,blang='',bpide=0,bsel=null;
+// en Elementary la primera vez abre en bloques; después, como se haya dejado
+let modo=(store.get('modo')||(PISTA=='elementary'?'b':'c'))=='b'?'b':'c',grande=false,bcode=null,mapa=[],deB=false,blang='',bpide=0,bsel=null;
 const quien=c=>{const m=/^\s*(?:from|import)\s+(equipo|team)\b/m.exec(c);return m?m[1]=='team'?EQ.en:EQ.es:null},usa=c=>!!quien(c);
 // los ejemplos que puede correr el robot activo: los suyos, y los que solo mueven las llantas
 let EX=[];const misEj=()=>{const k=leer().cuerpo;EX=TODOS.filter((e,i)=>k?e[4]==k||!i:!e[4])};misEj();
@@ -224,9 +225,9 @@ function verb_(){pasos();wro();const v=ver_();if(v)$('#ver').textContent=t.ver25
 // ---- Primeros pasos: una tira de instructivo que se ve hasta completarla o cerrarla ----
 let pm=null; // pm: el ejemplo del paso 2 tal como se abrió, para saber cuándo lo cambian
 const hechos=()=>(store.get('pasos')||'').split(','),paso=k=>{const L=hechos();if(L.includes('x')||L.includes(k))return;store.set('pasos',[...L,k].filter(Boolean).join());pasos()};
-function pasos(){const u=$('#pasos'),L=hechos(),v=ver_(),sig=['1','2','3'].find(k=>!L.includes(k));u.hidden=L.some(Boolean)||K.on;$('#ver').hidden=!v;if(u.hidden)return;
+function pasos(){const u=$('#pasos'),L=hechos(),v=ver_(),sig=['1','2','3'].find(k=>!L.includes(k));u.hidden=L.includes('x')||K.on;$('#ver').hidden=!v;if(u.hidden)return;
   const F={1:()=>{paso('1');$('#ver').click()},2:async()=>{halt();quit();panel(false);await example(EX[0][0]);pm=cm.getValue();const c=cm.getValue().split('\n').findIndex(l=>/straight\(\d+/.test(l));if(modo!='b'&&c>=0){const m=/straight\((\d+)/.exec(cm.getLine(c)),i=m.index+9;cm.focus();cm.setSelection({line:c,ch:i},{line:c,ch:i+m[1].length});cm.scrollIntoView({line:c,ch:0},90)}$('#msg').textContent=t.paso2;if(innerWidth<=900)$('#left').scrollIntoView({behavior:'smooth'})},3:()=>go(RETOS.find(r=>!done().includes(r.id))||RETOS[0])};
-  const Q3=RETOWRO[lang][PISTA];u.replaceChildren(el('p',{},Q3.k+' ',el('button',{className:'link',textContent:t.wro3,onclick:()=>{tab('wro');panel(true);if(innerWidth<=900)$('#drawer').scrollIntoView({behavior:'smooth'})}})),el('ol',{},...['1','2','3'].map(k=>el('li',{className:(L.includes(k)?'ya ':'')+(k==sig?'sig':'')},el('button',{onclick:F[k]},el('b',{textContent:L.includes(k)?'✓':k}),el('span',{},el('strong',{textContent:k=='1'?t.pas[0](v&&(v.puntos||MAX.total)):t.pas[k-1]}),el('small',{textContent:t.pasd[k-1]})))))),el('button',{id:'pasosx',textContent:sig?t.pasx:t.pasf,onclick:()=>{store.set('pasos','x');pasos()}}))}
+  const Q3=RETOWRO[lang][PISTA],ya=L.some(Boolean);u.classList.toggle('una',ya);u.replaceChildren(el('p',{},Q3.k+' ',el('button',{className:'link',textContent:t.wro3,onclick:()=>{tab('wro');panel(true);if(innerWidth<=900)$('#drawer').scrollIntoView({behavior:'smooth'})}}),ya&&v?el('button',{className:'link',textContent:t.pas[0](v.puntos||MAX.total),onclick:F[1]}):''),ya?'':el('ol',{},...['1','2','3'].map(k=>el('li',{className:(L.includes(k)?'ya ':'')+(k==sig?'sig':'')},el('button',{onclick:F[k]},el('b',{textContent:L.includes(k)?'✓':k}),el('span',{},el('strong',{textContent:k=='1'?t.pas[0](v&&(v.puntos||MAX.total)):t.pas[k-1]}),el('small',{textContent:t.pasd[k-1]})))))),el('button',{id:'pasosx',textContent:t.pasx,onclick:()=>{store.set('pasos','x');pasos()}}))}
 // El reto explicado: primero el de esta pista y luego los otros dos
 function wro(){const X=RETOWRO[lang],v=ver_();$('#wro').replaceChildren(el('p',{textContent:X.p[0]}),el('p',{textContent:X.p[1]}),...[PISTA,...['elementary','junior','senior'].filter(k=>k!=PISTA)].map(k=>{const c=X[k],yo=k==PISTA;
   return el('section',{className:yo?'yo':''},el('small',{textContent:`${c.n} · ${c.e}`+(yo?` · ${t.wroh}`:'')}),el('h3',{textContent:c.t}),el('ul',{},...c.m.map(x=>el('li',{textContent:x}))),el('p',{textContent:c.d}),
