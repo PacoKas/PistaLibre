@@ -287,3 +287,8 @@ header select{border-color:transparent;padding-left:8px;font-weight:600}
 @media(max-width:560px){#pasos ol{display:grid}#pasos li:not(.sig){display:none}.play select{padding-right:22px;background-position:right 7px center}#hud b{font-size:24px}}
 @media(pointer:coarse){#misiones h3 button,#pasos li button{min-height:36px}}
 @media(min-width:901px){.abierto #misiones{display:none}}
+/* los dos menús del encabezado llevan su nombre: la categoría y el robot no son lo mismo */
+.cap{display:flex;align-items:center;gap:2px;min-width:0}.cap small{font-size:13px;color:var(--soft);white-space:nowrap}
+@media(max-width:1180px){.cap{flex-direction:column;align-items:stretch;gap:0}.cap small{font-size:11px;line-height:1;padding-left:8px}.cap #pista,.cap #robot{padding-top:1px;padding-bottom:3px}}
+@media(max-width:560px){header:has(#pista) .cap{order:2;flex:1 1 40%}.cap select{width:100%;max-width:none!important}}
+.opts select,#slots select,#orden select{padding-right:27px}

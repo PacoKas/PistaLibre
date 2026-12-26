@@ -6,6 +6,10 @@
 
 Nothing to install and no account: open the link and press **Watch a 255-point run**. The page is in English, with Spanish one button away.
 
+### 📖 [Read the complete guide](GUIDE.md)
+
+Every part of the page explained with numbered pictures, from your first run to preparing for a competition.
+
 ![The simulator with the Elementary mat, the missions and the program](docs/1-elementary.png)
 
 ## Why it matters
@@ -35,6 +39,27 @@ What this changes:
 - **Mistakes become lessons.** Nothing breaks, and each miss comes with a reason and something to try.
 - **More time to teach.** A coach can see what went wrong in a run instead of guessing.
 - **Two languages.** Everything is in English and Spanish.
+
+## Use it in one minute
+
+![The simulator with each part numbered](docs/guide-screen.png)
+
+1. **Choose the mat** in **Age group** (1): Elementary, Junior or Senior. The right **Robot** (4) is chosen for you.
+2. **Open an example** in the program menu (10) and press **Start** (14).
+3. **Change a number** in the code, or switch between **Blocks** and **Code** (11), and run it again.
+4. **Open Result** (19) to see why a point was lost and how to fix it.
+5. **Try a challenge** (9), or press **Compete** (2) to run your program like in a tournament.
+
+| I want to… | Go to |
+|---|---|
+| Know what each button does | [The screen, part by part](GUIDE.md#the-screen-part-by-part) |
+| Switch between blocks and Python | [Blocks and code](GUIDE.md#blocks-and-code) |
+| Practice with short exercises | [Challenges](GUIDE.md#challenges) |
+| Change the starting point, the pieces or the difficulty | [Set up the mat](GUIDE.md#set-up-the-mat) |
+| Understand why it missed | [Find out why it missed](GUIDE.md#find-out-why-it-missed) |
+| Practice for a tournament | [Compete](GUIDE.md#compete) |
+| Make the simulator behave like my robot | [Calibrate](GUIDE.md#calibrate-make-it-behave-like-your-robot) |
+| Know how many points each mission gives | [Missions and points](GUIDE.md#missions-and-points) |
 
 ## Realism comes first
 
@@ -127,7 +152,7 @@ The Senior example does not try the whole challenge, so there is room for studen
 | `modelo/` | The 3D robots |
 | `arte/` | The source of the mat drawings |
 | `tests/` | Test pages |
-| `docs/` | Images for this page |
+| `docs/` | Images for this page and the guide |
 
 File names and comments in the code are in Spanish.
 

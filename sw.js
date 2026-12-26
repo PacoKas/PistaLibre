@@ -1,5 +1,5 @@
 // Guarda la página y las librerías para que funcione sin internet después de la primera visita.
-const C='pistalibre-pub-3';
+const C='pistalibre-pub-4';
 const D='https://cdn.jsdelivr.net/',CDN=[
   ...['lib/codemirror.css','lib/codemirror.js','mode/python/python.js'].map(f=>D+'npm/codemirror@5.65.16/'+f),
   ...['build/three.module.js',...['controls/OrbitControls','environments/RoomEnvironment','geometries/RoundedBoxGeometry','utils/BufferGeometryUtils'].map(f=>'examples/jsm/'+f+'.js')].map(f=>D+'npm/three@0.170.0/'+f),
