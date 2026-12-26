@@ -8,13 +8,11 @@ Nothing to install and no account: open the link and press **Watch a 255-point r
 
 ![The simulator with the Elementary mat, the missions and the program](docs/1-elementary.png)
 
-## What is WRO?
-
-[World Robot Olympiad](https://wro-association.org/) (WRO) is a robotics competition for students in more than 95 countries. In **RoboMission**, teams of two or three design, build and program a robot that solves missions on a mat by itself. There are three age groups: Elementary (8 to 12), Junior (11 to 15) and Senior (14 to 19).
-
 ## Why it matters
 
-I coach children who compete in WRO RoboMission, and I also teach STEAM courses for children, sometimes in schools without resources. PistaLibre comes from problems I see in those classes.
+I coach children who compete in [World Robot Olympiad](https://wro-association.org/) (WRO), a robotics competition for students in more than 95 countries. In its RoboMission category, teams build and program a robot that solves missions on a mat by itself.
+
+I also teach STEAM courses for children, sometimes in schools without resources. PistaLibre comes from problems I see in both places.
 
 **When we prepare for a competition,** the mat sometimes does not arrive on time, or we run out of time to keep working. While one student uses the robot, the others wait. With PistaLibre, each student can work on their own program from home, without a mat and without a robot.
 
@@ -69,7 +67,7 @@ Some values depend on each robot and mat, such as weight, grip, friction, batter
 ![A program made with blocks](docs/4-blocks.png)
 
 **Practice**
-- Three mats: Elementary, Junior and Senior, each with its missions, robot and automatic score.
+- Three mats, one for each RoboMission age group: Elementary (8 to 12), Junior (11 to 15) and Senior (14 to 19). Each has its missions, robot and automatic score.
 - Views of the whole mat, from above or following the robot, with the real path and the path the program calculated.
 - Go back to any moment of the run, measure distances on the mat and change the order of the pieces.
 
